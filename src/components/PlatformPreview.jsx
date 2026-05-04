@@ -1,22 +1,15 @@
 import { motion } from 'framer-motion';
 import { useInView } from '../hooks/useInView';
 import { Monitor, Smartphone, Users } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
-function MockupCard({ title, icon: Icon, children, delay, floating }) {
+function MockupCard({ title, icon: Icon, children, floating }) {
   return (
     <motion.div
       animate={floating ? { y: [0, -10, 0] } : {}}
       transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut', delay: floating * 0.5 }}
-      style={{
-        background: 'rgba(255,255,255,0.05)',
-        backdropFilter: 'blur(20px)',
-        border: '1px solid rgba(255,255,255,0.12)',
-        borderRadius: 20,
-        overflow: 'hidden',
-        boxShadow: '0 24px 60px rgba(0,0,0,0.4)',
-      }}
+      style={{ background: 'rgba(255,255,255,0.05)', backdropFilter: 'blur(20px)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 20, overflow: 'hidden', boxShadow: '0 24px 60px rgba(0,0,0,0.4)' }}
     >
-      {/* Title bar */}
       <div style={{ padding: '14px 18px', background: 'rgba(255,255,255,0.04)', borderBottom: '1px solid rgba(255,255,255,0.08)', display: 'flex', alignItems: 'center', gap: 10 }}>
         <div style={{ display: 'flex', gap: 6 }}>
           {['#ef4444', '#f59e0b', '#22c55e'].map(c => (
@@ -26,15 +19,15 @@ function MockupCard({ title, icon: Icon, children, delay, floating }) {
         <Icon size={14} color="rgba(255,255,255,0.5)" />
         <span style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12 }}>{title}</span>
       </div>
-      <div style={{ padding: 20 }}>
-        {children}
-      </div>
+      <div style={{ padding: 20 }}>{children}</div>
     </motion.div>
   );
 }
 
 export default function PlatformPreview() {
   const [ref, inView] = useInView(0.1);
+  const { t } = useLanguage();
+  const p = t.platform;
 
   return (
     <section id="platform" style={{ padding: '100px 24px', background: 'linear-gradient(180deg, #04045E 0%, #080860 100%)', overflow: 'hidden' }}>
@@ -46,23 +39,19 @@ export default function PlatformPreview() {
           transition={{ duration: 0.6 }}
           style={{ textAlign: 'center', marginBottom: 72 }}
         >
-          <p style={{ color: '#B9FA3C', fontWeight: 600, fontSize: 14, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 16 }}>Platform Preview</p>
+          <p style={{ color: '#B9FA3C', fontWeight: 600, fontSize: 14, letterSpacing: 2, textTransform: 'uppercase', marginBottom: 16 }}>{p.badge}</p>
           <h2 style={{ fontSize: 'clamp(28px, 3.5vw, 44px)', fontWeight: 900, color: '#fff', lineHeight: 1.2, maxWidth: 520, margin: '0 auto' }}>
-            Platformanı{' '}
+            {p.h2a}{' '}
             <span style={{ background: 'linear-gradient(135deg, #B9FA3C, #78fa3c)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>
-              iş üzərində
+              {p.h2b}
             </span>{' '}
-            görün
+            {p.h2c}
           </h2>
         </motion.div>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 24, alignItems: 'start' }}>
           {/* Web ERP */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
+          <motion.div initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.1 }}>
             <MockupCard title="Web ERP" icon={Monitor} floating={1}>
               <div style={{ marginBottom: 14 }}>
                 <div style={{ height: 8, background: 'rgba(185,250,60,0.3)', borderRadius: 4, marginBottom: 8 }} />
@@ -88,21 +77,14 @@ export default function PlatformPreview() {
             </MockupCard>
           </motion.div>
 
-          {/* Investor panel — center, larger */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            style={{ marginTop: -20 }}
-          >
+          {/* Investor panel */}
+          <motion.div initial={{ opacity: 0, y: 30 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.2 }} style={{ marginTop: -20 }}>
             <MockupCard title="Investor Panel" icon={Users} floating={0}>
               <div style={{ textAlign: 'center', marginBottom: 16, padding: '12px 0', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
                 <div style={{ color: '#B9FA3C', fontSize: 28, fontWeight: 900 }}>$2.4M</div>
                 <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12 }}>Total Portfolio Value</div>
                 <div style={{ color: '#22c55e', fontSize: 13, fontWeight: 600, marginTop: 4 }}>↑ +18.2% this quarter</div>
               </div>
-
-              {/* Mini chart */}
               <div style={{ marginBottom: 16 }}>
                 <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11, marginBottom: 8 }}>Portfolio Performance</div>
                 <div style={{ display: 'flex', alignItems: 'flex-end', gap: 4, height: 50 }}>
@@ -111,7 +93,6 @@ export default function PlatformPreview() {
                   ))}
                 </div>
               </div>
-
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {[
                   { label: 'Construction Fund', pct: 45, color: '#B9FA3C' },
@@ -133,12 +114,7 @@ export default function PlatformPreview() {
           </motion.div>
 
           {/* Mobile app */}
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            style={{ marginTop: 20 }}
-          >
+          <motion.div initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.6, delay: 0.3 }} style={{ marginTop: 20 }}>
             <MockupCard title="Mobile App" icon={Smartphone} floating={2}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16, padding: 10, background: 'rgba(185,250,60,0.08)', borderRadius: 12 }}>
                 <div style={{ width: 36, height: 36, borderRadius: '50%', background: 'linear-gradient(135deg, #B9FA3C, #78fa3c)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
@@ -149,7 +125,6 @@ export default function PlatformPreview() {
                   <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 11 }}>Investor</div>
                 </div>
               </div>
-
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {[
                   { icon: '📊', label: 'Portfolio', val: '$2.4M' },
